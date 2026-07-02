@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Résoudre une équation exponentielle</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    max-width:700px;
+    margin:40px auto;
+    text-align:center;
+    background:#f5f5f5;
+}
+
+#boite{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+    font-size:20px;
+    width:120px;
+    text-align:center;
+}
+
+button{
+    font-size:18px;
+    padding:8px 15px;
+    margin:10px;
+}
+
+#resultat{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div id="boite">
+
+<h2>Résous l'équation</h2>
+
+<p style="font-size:28px" id="equation"></p>
+
+<p>Donne la valeur de <strong>x</strong> arrondie au centième.</p>
+
+<input type="number" id="reponse" step="0.01">
+
+<br>
+
+<button onclick="verifier()">Vérifier</button>
+<button onclick="nouvelleQuestion()">Nouvelle question</button>
+
+<div id="resultat"></div>
+
+</div>
+
+<script>
+
+let a, b, solution;
+
+function nouvelleQuestion(){
+
+    // a entre 1 et 2
+    a = 1 + Math.random();
+
+    // on limite à 3 décimales
+    a = Number(a.toFixed(3));
+
+    // b entre 1100 et 40000
+    b = Math.floor(Math.random()*(40000-1100+1))+1100;
+
+    // solution exacte
+    solution = Math.log(b)/Math.log(a);
+
+    document.getElementById("equation").innerHTML =
+        a + "<sup>x</sup> = " + b;
+
+    document.getElementById("reponse").value="";
+    document.getElementById("resultat").innerHTML="";
+}
+
+function verifier(){
+
+    let rep = parseFloat(document.getElementById("reponse").value);
+
+    if(isNaN(rep)){
+        document.getElementById("resultat").innerHTML =
+        "Entre une réponse.";
+        return;
+    }
+
+    let bonne = Number(solution.toFixed(2));
+
+    let texte = "";
+
+    if(Math.abs(rep-bonne)<0.01){
+        texte += "<p style='color:green'><strong>✅ Bravo ! Bonne réponse.</strong></p>";
+    }
+    else{
+        texte += "<p style='color:red'><strong>❌ Ce n'est pas la bonne réponse.</strong></p>";
+    }
+
+    texte += "<h3>Correction</h3>";
+
+    texte += "<p>On cherche <strong>x</strong> dans :</p>";
+
+    texte += "<p style='font-size:22px'>" + a + "<sup>x</sup> = " + b + "</p>";
+
+    texte += "<p>On applique le logarithme népérien des deux côtés :</p>";
+
+    texte += "<p>ln(" + a + "<sup>x</sup>) = ln(" + b + ")</p>";
+
+    texte += "<p>Grâce à la propriété <strong>ln(a<sup>x</sup>) = x ln(a)</strong> :</p>";
+
+    texte += "<p>x × ln(" + a + ") = ln(" + b + ")</p>";
+
+    texte += "<p>On divise par ln(" + a + ") :</p>";
+
+    texte += "<p>x = ln(" + b + ") / ln(" + a + ")</p>";
+
+    texte += "<p>Calcul :</p>";
+
+    texte += "<p>x = " +
+             Math.log(b).toFixed(5) +
+             " / " +
+             Math.log(a).toFixed(5) +
+             "</p>";
+
+    texte += "<p>x = " + solution.toFixed(5) + "</p>";
+
+    texte += "<h2>Réponse : x ≈ " + bonne.toFixed(2) + "</h2>";
+
+    document.getElementById("resultat").innerHTML = texte;
+
+}
+
+nouvelleQuestion();
+
+</script>
+
+</body>
+</html>
